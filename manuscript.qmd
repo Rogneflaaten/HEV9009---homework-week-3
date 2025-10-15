@@ -1,0 +1,31 @@
+---
+title: "Homework week 3"
+format: pdf
+---
+
+## Import packages
+
+```{r}
+#| include: true
+#| warning: false
+#| message: false
+
+library(tidyverse)
+library(torkilData)
+library(gt)
+```
+
+
+## Show dataset
+
+```{r}
+#| echo: false
+
+torkilData::rawdata |>
+  pivot_wider(names_from = student,
+              values_from = coolness) |>
+  gt() |>
+  tab_header(title = "Student coolness scores",
+             subtitle = "0-100")
+```
+
